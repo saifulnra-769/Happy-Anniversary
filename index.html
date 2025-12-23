@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Anniversary Sayang 💍</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:black;
+  color:white;
+  overflow:hidden;
+}
+
+/* PAGE SYSTEM */
+.page{
+  display:none;
+  width:100vw;
+  height:100vh;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+.active{display:flex}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.08);
+  padding:25px;
+  border-radius:18px;
+  text-align:center;
+  width:85%;
+  max-width:420px;
+  backdrop-filter:blur(12px);
+  z-index:2;
+}
+
+/* INPUT & BUTTON */
+input,button{
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  width:100%;
+  margin-top:10px;
+  font-size:16px;
+}
+button{
+  background:linear-gradient(45deg,#ff5fa2,#ff87c2);
+  color:white;
+}
+
+/* 📸 FOTO SLIDE FULL LAYAR TANPA ZOOM */
+.slide-img{
+  width:100vw;
+  height:100vh;
+  object-fit:contain;   /* PENTING */
+  background:black;
+}
+
+/* TEKS SLIDE */
+.overlay{
+  position:fixed;
+  bottom:30px;
+  text-align:center;
+  width:100%;
+  font-size:18px;
+  padding:10px;
+}
+
+/* WARNA TEKS */
+.t1{color:#ff8fab}
+.t2{color:#ffd166}
+.t3{color:#a0c4ff}
+.t4{color:#bdb2ff}
+.t5{color:#caffbf}
+.t6{color:#ffadad}
+.t7{color:#ffc6ff}
+.t8{color:#9bf6ff}
+.t9{color:#fdffb6}
+.t10{color:#f1faee}
+
+/* ANIMASI */
+.fade{
+  animation:fadeIn 1.5s ease;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1}
+}
+
+/* ❤️ LOVE JATUH */
+.love{
+  position:fixed;
+  top:-20px;
+  font-size:18px;
+  animation:fall linear infinite;
+  z-index:1;
+}
+@keyframes fall{
+  to{transform:translateY(110vh)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIK -->
+<audio id="musik" src="musik.mp3" loop></audio>
+
+<!-- PAGE 1 PASSWORD -->
+<div id="page1" class="page active">
+  <div class="card">
+    <h2>💍 HAPPY ANNIVERSARY ❤️</h2>
+    <p>Masukkan tanggal jadian kita</p>
+    <input id="pw" placeholder="23-12-2019">
+    <button onclick="cek()">Masuk</button>
+  </div>
+</div>
+
+<!-- PAGE 2 PEMBUKA -->
+<div id="page2" class="page">
+  <div class="card">
+    <h2 class="t7 fade">Untuk Kamu ❤️</h2>
+    <p class="t5 fade">Dari aku, untuk cinta sejatiku</p>
+    <button onclick="lanjut()">Lihat Kenangan</button>
+  </div>
+</div>
+
+<!-- PAGE 3 SLIDE -->
+<div id="page3" class="page">
+  <img id="foto" class="slide-img" src="foto1.jpg">
+  <div class="overlay fade" id="teks"></div>
+</div>
+
+<!-- PAGE 4 PENUTUP -->
+<div id="page4" class="page">
+  <div class="card">
+    <h2 class="t2 fade">For You 💍</h2>
+    <p id="hari" class="t8 fade"></p>
+
+    <p class="t5 fade" style="margin-top:15px">
+      Terima kasih sudah menemani<br>
+      setiap langkah hidupku ❤️
+    </p>
+
+    <p id="stay" style="
+      opacity:0;
+      font-size:24px;
+      margin-top:25px;
+      background:linear-gradient(45deg,#ffd700,#ff9f1c);
+      -webkit-background-clip:text;
+      color:transparent;
+    ">
+      Will you stay with me? 💍
+    </p>
+
+    <button id="yes" style="display:none" onclick="jawab()">YES ❤️</button>
+  </div>
+</div>
+
+<!-- PAGE 5 YES -->
+<div id="page5" class="page">
+  <div class="card">
+    <h2 class="t6 fade">❤️ Terima Kasih Sayang ❤️</h2>
+    <p class="t9 fade">
+      Terima kasih sudah memilih<br>
+      untuk tetap bersamaku 💍
+    </p>
+    <img src="foto1.jpg" style="width:100%;border-radius:15px">
+  </div>
+</div>
+
+<script>
+// DATA FOTO
+let foto=[
+"foto1.jpg","foto2.jpg","foto3.jpg","foto4.jpg","foto5.jpg",
+"foto6.jpg","foto7.jpg","foto8.jpg","foto9.jpg","foto10.jpg"
+]
+
+// TEKS WARNA
+let teks=[
+'<span class="t1 fade">Awal cerita kita ❤️</span>',
+'<span class="t2 fade">Senyum terindahmu ✨</span>',
+'<span class="t3 fade">Hari bahagia kita 💕</span>',
+'<span class="t4 fade">Moment sederhana 🌸</span>',
+'<span class="t5 fade">Tawa yang kurindukan 😆</span>',
+'<span class="t6 fade">Kenangan manis 💖</span>',
+'<span class="t7 fade">Cerita cinta kita 💌</span>',
+'<span class="t8 fade">Kebersamaan hangat 🤍</span>',
+'<span class="t9 fade">Rasa sayang 🌷</span>',
+'<span class="t10 fade">Selamanya 💍</span>'
+]
+
+let slide=0
+
+function pindah(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"))
+  document.getElementById("page"+n).classList.add("active")
+}
+
+function cek(){
+  if(pw.value=="23-12-2019"){
+    musik.volume=0.4
+    musik.play()
+    pindah(2)
+  }else{
+    alert("Tanggal salah 😢")
+  }
+}
+
+function lanjut(){
+  pindah(3)
+  slide=0
+  tampil()
+}
+
+function tampil(){
+  fotoEl.src=foto[slide]
+  teksEl.innerHTML=teks[slide]
+  teksEl.classList.remove("fade")
+  void teksEl.offsetWidth
+  teksEl.classList.add("fade")
+}
+
+let fotoEl=document.getElementById("foto")
+let teksEl=document.getElementById("teks")
+
+setInterval(()=>{
+  if(page3.classList.contains("active")){
+    slide++
+    if(slide>=foto.length){
+      pindah(4)
+      hitungHari()
+      setTimeout(()=>{
+        stay.style.opacity=1
+        yes.style.display="block"
+      },2000)
+    }else{
+      tampil()
+    }
+  }
+},5000)   // ⏱️ 5 DETIK
+
+function hitungHari(){
+  let mulai=new Date("2019-12-23")
+  let now=new Date()
+  let h=Math.floor((now-mulai)/(1000*60*60*24))
+  hari.innerHTML="Kita telah bersama <b>"+h+" hari</b> ❤️"
+}
+
+function jawab(){
+  pindah(5)
+}
+
+// ❤️ LOVE JATUH
+setInterval(()=>{
+  let l=document.createElement("div")
+  l.className="love"
+  l.innerHTML="❤️"
+  l.style.left=Math.random()*100+"vw"
+  l.style.animationDuration=(3+Math.random()*3)+"s"
+  document.body.appendChild(l)
+  setTimeout(()=>l.remove(),6000)
+},300)
+</script>
+
+</body>
+</html>
